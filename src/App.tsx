@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { navigationItems, profile } from '@/data/siteData';
 import { useAssetAvailability } from '@/hooks/useAssetAvailability';
 import { Seo } from '@/components/Seo';
-import { Atmosphere } from '@/components/Atmosphere';
+import GlossySilkBackground from '@/components/GlossySilkBackground';
 import { TopNav } from '@/components/TopNav';
 import { Hero } from '@/components/Hero';
 import { About } from '@/components/About';
@@ -43,12 +43,21 @@ export default function App() {
       .filter((section): section is HTMLElement => Boolean(section));
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
+        if (window.scrollY < 24) {
+          setActiveSection('home');
+          return;
+        }
+        const center = window.innerHeight / 2;
+        const candidates = sections
+          .map((section) => ({ section, distance: Math.abs(section.getBoundingClientRect().top + section.getBoundingClientRect().height / 2 - center) }))
+          .filter(({ section }) => {
+            const bounds = section.getBoundingClientRect();
+            return bounds.top <= center && bounds.bottom >= center;
+          })
+          .sort((first, second) => first.distance - second.distance);
+        if (candidates[0]) setActiveSection(candidates[0].section.id);
       },
-      { rootMargin: '-18% 0px -62% 0px', threshold: [0.1, 0.25, 0.5] },
+      { rootMargin: '0px', threshold: [0, 0.1, 0.5, 1] },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -64,7 +73,7 @@ export default function App() {
       <Seo title="Sowmiya S | DevOps & Cloud Engineering Student" description="Portfolio of Sowmiya S, a Computer Science and Engineering student focused on DevOps, cloud technologies, Python automation, Linux, Docker, Jenkins, Git, GitHub, AWS, and CI/CD." />
 
       <div className="relative min-h-screen overflow-x-clip">
-        <Atmosphere />
+        <GlossySilkBackground />
         <TopNav activeSection={activeSection} resumeAvailable={resumeAvailable} />
 
         <main className="relative z-10">
