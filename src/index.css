@@ -7,12 +7,13 @@
     color-scheme: dark;
     --pointer-x: 50vw;
     --pointer-y: 35vh;
+    --nav-height: 54px;
   }
 
   html {
     scroll-behavior: smooth;
     background: #0b0b0f;
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 0;
   }
 
   body {
@@ -196,7 +197,7 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(27.5rem, 0.9fr);
   align-items: center;
   gap: 2rem;
-  padding: 7rem 0 4rem;
+  padding: calc(var(--nav-height, 80px) + 32px) 0 4rem;
 }
 
 .hero-section__copy {
@@ -812,6 +813,10 @@
   opacity: 0.18;
 }
 
+main section[id] {
+  scroll-margin-top: calc(var(--nav-height, 80px) + 16px);
+}
+
 @keyframes hero-name-type {
   to { width: 100%; }
 }
@@ -1131,7 +1136,7 @@
 .hero-section {
   min-height: 100svh;
   gap: 2rem;
-  padding: 7rem 1.25rem 4rem;
+  padding: calc(var(--nav-height, 80px) + 32px) 1.25rem 4rem;
 }
 
 .hero-section h1 {
@@ -1507,6 +1512,12 @@
   }
 }
 
+@media (min-width: 701px) and (max-width: 899px) {
+  :root {
+    --nav-height: 74px;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-section {
     grid-template-columns: 1fr;
@@ -1556,6 +1567,10 @@
 }
 
 @media (max-width: 700px) {
+  :root {
+    --nav-height: 56px;
+  }
+
   .top-nav {
     top: 0.75rem;
     padding: 0.55rem 0.7rem 0.55rem 0.8rem;
@@ -1599,7 +1614,7 @@
     align-items: stretch;
     justify-content: center;
     gap: 1rem;
-    padding-top: 6.5rem;
+    padding-top: calc(var(--nav-height, 80px) + 32px);
     padding-bottom: 4rem;
   }
 
