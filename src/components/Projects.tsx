@@ -74,7 +74,7 @@ export function Projects() {
           <p className="eyebrow">Selected work</p>
           <h2>Small systems, real workflows.</h2>
         </div>
-        <p>Source control, containers, CI/CD, and Linux in practice.</p>
+        <p>Task management, a FastAPI backend, container setup, and separately configured CI/CD.</p>
       </div>
       <div className="projects-list">
         {projects.map((project, index) => <ProjectCard key={project.name} project={project} index={index} />)}
