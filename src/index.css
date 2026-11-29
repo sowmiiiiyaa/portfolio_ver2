@@ -207,14 +207,15 @@
   isolation: isolate;
 }
 
-.hero-section__copy::before {
+.hero-section__copy::before,
+.hero-visual::before {
   position: absolute;
   z-index: -1;
   inset: -1.5rem -2rem;
   pointer-events: none;
   content: '';
   border-radius: 1.5rem;
-  background: radial-gradient(ellipse at center, rgba(8, 9, 11, 0.74), rgba(8, 9, 11, 0.28) 72%, transparent);
+  background: radial-gradient(ellipse at center, rgba(5, 8, 6, 0.55), transparent 70%);
 }
 
 .hero-visual {
