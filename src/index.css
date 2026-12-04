@@ -106,8 +106,33 @@
    #08090b;
 }
 
+.silk-background__fallback-lines {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ overflow: visible;
+ fill: none;
+ stroke: rgba(200, 255, 77, 0.34);
+ stroke-width: 1.4;
+ filter: drop-shadow(0 0 7px rgba(200, 255, 77, 0.32));
+ animation: silk-fallback-drift 24s ease-in-out infinite alternate;
+}
+
+.silk-background__fallback-lines path:nth-child(even) {
+ stroke: rgba(132, 204, 22, 0.24);
+ stroke-width: 2;
+}
+
 .silk-background--fallback .silk-background__canvas {
  display: none;
+}
+
+@keyframes silk-fallback-drift {
+ to {
+   opacity: 0.72;
+   transform: translate3d(-1.5%, -1%, 0) scale(1.03);
+ }
 }
 
 .top-nav {
