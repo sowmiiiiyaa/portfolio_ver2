@@ -130,39 +130,44 @@ export function useGitHubData() {
     const load = async () => {
       setState((current) => ({ ...current, loading: true, errors: {}, retryAt: null }));
 
-      const [profileResult, repositoriesResult, activityResult] = await Promise.all([
-        fetchEndpoint<GitHubProfileSummary>(`https://api.github.com/users/${username}`, 'profile', controller.signal),
-        fetchEndpoint<GitHubRepositorySummary[]>(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, 'repositories', controller.signal),
-        fetchEndpoint<GitHubEvent[]>(`https://api.github.com/users/${username}/events/public?per_page=10`, 'activity', controller.signal),
-      ]);
+      try {
+        const [profileResult, repositoriesResult, activityResult] = await Promise.all([
+          fetchEndpoint<GitHubProfileSummary>(`https://api.github.com/users/${username}`, 'profile', controller.signal),
+          fetchEndpoint<GitHubRepositorySummary[]>(`https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`, 'repositories', controller.signal),
+          fetchEndpoint<GitHubEvent[]>(`https://api.github.com/users/${username}/events/public?per_page=10`, 'activity', controller.signal),
+        ]);
 
-      if (controller.signal.aborted) return;
+        if (controller.signal.aborted) return;
 
-      const errors: GitHubState['errors'] = {};
-      const retryTimes = [profileResult, repositoriesResult, activityResult]
-        .map((result) => result.error?.retryAt)
-        .filter((value): value is number => typeof value === 'number');
+        const errors: GitHubState['errors'] = {};
+        const retryTimes = [profileResult, repositoriesResult, activityResult]
+          .map((result) => result.error?.retryAt)
+          .filter((value): value is number => typeof value === 'number');
 
-      if (profileResult.error) errors.profile = profileResult.error;
-      if (repositoriesResult.error) errors.repositories = repositoriesResult.error;
-      if (activityResult.error) errors.activity = activityResult.error;
+        if (profileResult.error) errors.profile = profileResult.error;
+        if (repositoriesResult.error) errors.repositories = repositoriesResult.error;
+        if (activityResult.error) errors.activity = activityResult.error;
 
-      const repositories = repositoriesResult.data ?? [];
-      const activity = (activityResult.data ?? []).slice(0, 6).map((event) => ({
-        label: `${activityLabels[event.type] ?? 'Updated activity in'} ${event.repo?.name ?? 'a repository'}`,
-        repo: event.repo?.name,
-        occurredAt: timeAgo(event.created_at),
-      }));
+        const repositories = repositoriesResult.data ?? [];
+        const activity = (activityResult.data ?? []).slice(0, 6).map((event) => ({
+          label: `${activityLabels[event.type] ?? 'Updated activity in'} ${event.repo?.name ?? 'a repository'}`,
+          repo: event.repo?.name,
+          occurredAt: timeAgo(event.created_at),
+        }));
 
-      setState({
-        profile: profileResult.data ?? null,
-        repositories,
-        languages: sortLanguages(repositories),
-        activity,
-        loading: false,
-        errors,
-        retryAt: retryTimes.length > 0 ? Math.min(...retryTimes) : null,
-      });
+        setState({
+          profile: profileResult.data ?? null,
+          repositories,
+          languages: sortLanguages(repositories),
+          activity,
+          loading: false,
+          errors,
+          retryAt: retryTimes.length > 0 ? Math.min(...retryTimes) : null,
+        });
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        throw error;
+      }
     };
 
     void load();

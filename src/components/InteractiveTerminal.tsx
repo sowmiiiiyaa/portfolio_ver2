@@ -16,15 +16,21 @@ type HistoryItem = {
   lines?: TerminalResponseLine[];
 };
 
-const quickCommands = ['about', 'skills', 'projects', 'learning', 'github', 'contact'];
-const supportedCommands = ['help', ...quickCommands, 'clear'];
+const quickCommands = ['about', 'whoami', 'skills', 'projects', 'learning', 'github', 'contact'];
+const supportedCommands = ['help', ...quickCommands, 'cat resume', 'clear'];
 
-function buildResponse(command: string): TerminalResponseLine[] {
+function buildResponse(command: string, resumeAvailable: boolean, resumeHref: string): TerminalResponseLine[] {
   switch (command) {
     case 'help':
       return [
         { type: 'text', text: 'Available actions:' },
-        { type: 'bullet', text: quickCommands.join(', ') },
+        { type: 'bullet', text: [...quickCommands, 'cat resume', 'clear'].join(', ') },
+      ];
+    case 'whoami':
+      return [
+        { type: 'text', text: profile.name },
+        { type: 'bullet', text: profile.title },
+        { type: 'bullet', text: profile.intro },
       ];
     case 'about':
       return [
@@ -41,8 +47,9 @@ function buildResponse(command: string): TerminalResponseLine[] {
       ];
     case 'projects':
       return [
-        { type: 'text', text: 'CI/CD Pipeline Project' },
-        { type: 'bullet', text: 'GitHub, Docker, Jenkins, and Linux' },
+        { type: 'text', text: 'TaskFlow' },
+        { type: 'bullet', text: 'Frontend with a minimal FastAPI backend and in-memory storage' },
+        { type: 'bullet', text: 'Dockerfile included; CI/CD pipeline configured separately and not documented in the repository' },
         { type: 'link', text: 'Open project repository', href: 'https://github.com/sowmiiiiyaa/task' },
       ];
     case 'learning':
@@ -58,12 +65,16 @@ function buildResponse(command: string): TerminalResponseLine[] {
         { type: 'link', text: `Email: ${profile.email}`, href: `mailto:${profile.email}` },
         { type: 'link', text: 'LinkedIn profile', href: profile.linkedin },
       ];
+    case 'cat resume':
+      return resumeAvailable
+        ? [{ type: 'link', text: 'Open resume', href: resumeHref }]
+        : [{ type: 'text', text: 'Resume is not currently available.' }];
     default:
       return [{ type: 'text', text: "Command not found. Type 'help' to see available actions." }];
   }
 }
 
-export function InteractiveTerminal(_props: TerminalProps) {
+export function InteractiveTerminal({ resumeAvailable, resumeHref }: TerminalProps) {
   const [history, setHistory] = useState<HistoryItem[]>([
     { id: 1, kind: 'system', text: 'Portfolio Explorer ready.' },
   ]);
@@ -104,7 +115,7 @@ export function InteractiveTerminal(_props: TerminalProps) {
     setHistory((current) => [
       ...current,
       { id: nextId.current++, kind: 'command', text: normalizedCommand },
-      { id: nextId.current++, kind: 'response', lines: buildResponse(normalizedCommand) },
+      { id: nextId.current++, kind: 'response', lines: buildResponse(normalizedCommand, resumeAvailable, resumeHref) },
     ]);
   };
 

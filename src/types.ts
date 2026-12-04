@@ -19,6 +19,7 @@ export interface SkillCard {
   description: string;
   icon: IconType;
   badge?: string;
+  category: 'Cloud' | 'CI/CD' | 'Containers' | 'Languages' | 'Systems & Tools';
 }
 
 export interface ProjectCardData {

@@ -28,7 +28,7 @@ export function TopNav({ activeSection, resumeAvailable }: TopNavProps) {
   return (
     <header className={`top-nav ${scrolled ? 'top-nav--scrolled' : ''}`}>
       <a href="#home" className="top-nav__brand focus-ring" onClick={() => setOpen(false)}>
-        <span className="top-nav__mark">S/</span>
+        <span className="top-nav__mark">&lt;/&gt;</span>
         <span>{profile.name}</span>
       </a>
 

@@ -55,17 +55,17 @@ export const socialLinks: SocialLink[] = [
 ];
 
 export const skills: SkillCard[] = [
-  { name: 'Python', description: 'Automation, scripting, and problem solving.', icon: FaPython, badge: 'Hands-on / Practiced' },
-  { name: 'Linux', description: 'Command line, navigation, permissions, and processes.', icon: SiLinux, badge: 'Hands-on / Practiced' },
-  { name: 'Git', description: 'Version control, branching, and collaboration.', icon: SiGit, badge: 'Hands-on / Practiced' },
-  { name: 'GitHub', description: 'Repositories and project collaboration.', icon: SiGithub, badge: 'Hands-on / Practiced' },
-  { name: 'Docker', description: 'Containerization and repeatable environments.', icon: FaDocker, badge: 'Hands-on / Practiced' },
-  { name: 'Jenkins', description: 'CI/CD pipelines and job automation.', icon: FaJenkins, badge: 'Working Knowledge' },
-  { name: 'AWS fundamentals', description: 'Core cloud and AWS service concepts.', icon: FaCloud, badge: 'Working Knowledge' },
-  { name: 'AWS', description: 'Currently learning cloud services.', icon: FaCloud, badge: 'Currently Learning' },
-  { name: 'Terraform basics', description: 'Learning Infrastructure as Code fundamentals.', icon: SiTerraform, badge: 'Currently Learning' },
-  { name: 'Java', description: 'Programming fundamentals and OOP.', icon: FaJava, badge: 'Other Programming' },
-  { name: 'C', description: 'Programming fundamentals and problem solving.', icon: SiC, badge: 'Other Programming' },
+  { name: 'Python', description: 'Automation, scripting, and problem solving.', icon: FaPython, badge: 'Hands-on / Practiced', category: 'Languages' },
+  { name: 'Linux', description: 'Command line, navigation, permissions, and processes.', icon: SiLinux, badge: 'Hands-on / Practiced', category: 'Systems & Tools' },
+  { name: 'Git', description: 'Version control, branching, and collaboration.', icon: SiGit, badge: 'Hands-on / Practiced', category: 'Systems & Tools' },
+  { name: 'GitHub', description: 'Repositories and project collaboration.', icon: SiGithub, badge: 'Hands-on / Practiced', category: 'Systems & Tools' },
+  { name: 'Docker', description: 'Containerization and repeatable environments.', icon: FaDocker, badge: 'Hands-on / Practiced', category: 'Containers' },
+  { name: 'Jenkins', description: 'CI/CD pipelines and job automation.', icon: FaJenkins, badge: 'Working Knowledge', category: 'CI/CD' },
+  { name: 'AWS fundamentals', description: 'Core cloud and AWS service concepts.', icon: FaCloud, badge: 'Working Knowledge', category: 'Cloud' },
+  { name: 'AWS', description: 'Currently learning cloud services.', icon: FaCloud, badge: 'Currently Learning', category: 'Cloud' },
+  { name: 'Terraform basics', description: 'Learning Infrastructure as Code fundamentals.', icon: SiTerraform, badge: 'Currently Learning', category: 'Cloud' },
+  { name: 'Java', description: 'Programming fundamentals and OOP.', icon: FaJava, badge: 'Other Programming', category: 'Languages' },
+  { name: 'C', description: 'Programming fundamentals and problem solving.', icon: SiC, badge: 'Other Programming', category: 'Languages' },
 ];
 
 export const projects: ProjectCardData[] = [
