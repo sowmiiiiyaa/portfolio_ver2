@@ -117,12 +117,40 @@ pipeline {
                 }
             }
         }
+
+        // Stage 7: Deploy to Cloudflare Workers
+        stage('Cloudflare Deploy') {
+            steps {
+                echo 'Deploying portfolio to Cloudflare Workers...'
+
+                withCredentials([
+                    string(
+                        credentialsId: 'cloudflare-api-token',
+                        variable: 'CLOUDFLARE_API_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        docker run --rm \
+                        -e HOME=/tmp \
+                        -e npm_config_cache=/tmp/.npm \
+                        -e CLOUDFLARE_API_TOKEN \
+                        -v "$WORKSPACE":/app:Z \
+                        -w /app \
+                        node:22-alpine \
+                        sh -c 'npm install --global wrangler && wrangler deploy --config wrangler.jsonc'
+                    '''
+                }
+            }
+        }
     }
 
     post {
         success {
             echo 'CI/CD pipeline completed successfully!'
             echo 'Docker image published to Docker Hub.'
+            echo 'Portfolio deployed to Cloudflare Workers.'
         }
 
         failure {
