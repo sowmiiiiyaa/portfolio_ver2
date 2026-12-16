@@ -18,7 +18,7 @@ export function Contact({ resumeAvailable, resumeHref }: ContactProps) {
 
         <div className="space-y-2 rounded-xl border border-white/10 bg-white/5 p-3 shadow-softGlow">
           {contactDetails.map((item) => (
-            <a key={item.label} href={item.href} target={item.label === 'Email' ? undefined : '_blank'} rel={item.label === 'Email' ? undefined : 'noreferrer'} className="flex items-center justify-between rounded-2xl border border-white/8 bg-black/15 px-4 py-3 text-sm text-slate-200 transition hover:border-electric/40 hover:bg-electric/10 hover:text-white">
+            <a key={item.label} href={item.href} target={item.label === 'Email' ? undefined : '_blank'} rel={item.label === 'Email' ? undefined : 'noreferrer'} className="focus-ring flex min-h-11 items-center justify-between rounded-2xl border border-white/8 bg-black/15 px-4 py-3 text-sm text-slate-200 transition hover:border-electric/40 hover:bg-electric/10 hover:text-white">
               <span>{item.label}</span>
               <span className="max-w-[60%] truncate text-cyanGlow">{item.value}</span>
             </a>
@@ -26,18 +26,18 @@ export function Contact({ resumeAvailable, resumeHref }: ContactProps) {
         </div>
 
         <p className="text-sm text-slate-300">
-          Prefer email? <a className="text-cyanGlow underline underline-offset-4 focus-ring" href={`mailto:${profile.email}`}>{profile.email}</a>
+          Prefer email? <a className="focus-ring contact-email-link text-cyanGlow underline underline-offset-4" href={`mailto:${profile.email}`}>{profile.email}</a>
         </p>
 
         {resumeAvailable ? <div className="rounded-[2rem] border border-white/10 bg-white/5 p-5 shadow-softGlow">
           <p className="font-mono text-xs uppercase tracking-[0.35em] text-cyanGlow/80">Resume</p>
-          <a href={resumeHref} download className="mt-4 inline-flex items-center gap-2 rounded-full border border-electric/30 bg-electric px-5 py-3 text-sm font-semibold text-midnight-900 transition hover:-translate-y-0.5">
+          <a href={resumeHref} download className="focus-ring mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-electric/30 bg-electric px-5 py-3 text-sm font-semibold text-midnight-900 transition hover:-translate-y-0.5">
             Download Resume
             <Download className="h-4 w-4" />
           </a>
         </div> : null}
 
-        <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-electric/40 hover:bg-electric/10">
+        <a href={`mailto:${profile.email}`} className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-electric/40 hover:bg-electric/10">
           <Mail className="h-4 w-4 text-cyanGlow" />
           Email Directly
         </a>

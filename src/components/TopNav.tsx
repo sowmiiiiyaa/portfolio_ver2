@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navigationItems, profile } from '@/data/siteData';
 
@@ -10,11 +10,34 @@ type TopNavProps = {
 export function TopNav({ activeSection, resumeAvailable }: TopNavProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const desktopNavigation = window.matchMedia('(min-width: 861px)');
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    desktopNavigation.addEventListener('change', closeOnDesktop);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      desktopNavigation.removeEventListener('change', closeOnDesktop);
+      window.removeEventListener('keydown', closeOnEscape);
     };
   }, [open]);
 
@@ -32,11 +55,11 @@ export function TopNav({ activeSection, resumeAvailable }: TopNavProps) {
         <span>{profile.name}</span>
       </a>
 
-      <button type="button" className="top-nav__toggle focus-ring" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>
+      <button ref={toggleRef} type="button" className="top-nav__toggle focus-ring" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="primary-navigation" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
 
-      <nav className={`top-nav__links ${open ? 'top-nav__links--open' : ''}`} aria-label="Primary navigation">
+      <nav id="primary-navigation" className={`top-nav__links ${open ? 'top-nav__links--open' : ''}`} aria-label="Primary navigation">
         {navigationItems.filter((item) => item.label !== 'Resume' || resumeAvailable).map((item) => {
           const section = item.href.slice(1);
           const isActive = activeSection === section && item.label !== 'Resume';

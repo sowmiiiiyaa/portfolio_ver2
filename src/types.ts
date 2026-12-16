@@ -35,10 +35,10 @@ export interface ProjectCardData {
   imageLabel?: string;
 }
 
-export interface JourneyStep {
+export interface TechnicalGrowthTechnology {
   name: string;
   description: string;
-  milestone: string;
+  icon: IconType;
 }
 
 export interface AchievementCardData {

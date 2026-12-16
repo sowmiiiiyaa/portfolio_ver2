@@ -451,9 +451,11 @@ export default function GlossySilkBackground() {
     const onLost = (e: Event) => {
       e.preventDefault();
       cancelAnimationFrame(raf);
+      setFallback(true);
     };
     const onRestored = () => {
       if (setup()) {
+        setFallback(false);
         glContext.enable(glContext.BLEND);
         glContext.blendFunc(glContext.ONE, glContext.ONE_MINUS_SRC_ALPHA);
         resize();
@@ -511,39 +513,38 @@ export default function GlossySilkBackground() {
     pointerEvents: "none",
   };
 
-  if (fallback) {
-    return (
-      <div
-        className="silk-background--fallback"
-        aria-hidden="true"
-        data-silk="fallback"
-        style={{
-          ...common,
-          background:
-            "radial-gradient(ellipse at 70% 40%, rgba(198,255,61,0.12), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(198,255,61,0.07), transparent 55%)",
-        }}
-      >
-        <svg
-          className="silk-background__fallback-lines"
-          viewBox="0 0 1440 900"
-          preserveAspectRatio="none"
-          focusable="false"
-        >
-          <path d="M-80 250 C150 115 320 315 520 230 S900 100 1520 285" />
-          <path d="M-80 470 C170 330 380 520 610 405 S1050 300 1520 470" />
-          <path d="M-80 710 C180 590 390 800 650 655 S1110 560 1520 700" />
-          <path d="M-80 840 C180 720 410 920 700 790 S1160 690 1520 820" />
-        </svg>
-      </div>
-    );
-  }
-
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      data-silk="glossy-v5"
-      style={{ ...common, display: "block" }}
-    />
+    <>
+      <canvas
+        ref={ref}
+        aria-hidden="true"
+        data-silk="glossy-v5"
+        style={{ ...common, display: fallback ? "none" : "block" }}
+      />
+      {fallback ? (
+        <div
+          className="silk-background--fallback"
+          aria-hidden="true"
+          data-silk="fallback"
+          style={{
+            ...common,
+            background:
+              "radial-gradient(ellipse at 70% 40%, rgba(198,255,61,0.12), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(198,255,61,0.07), transparent 55%)",
+          }}
+        >
+          <svg
+            className="silk-background__fallback-lines"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <path d="M-80 250 C150 115 320 315 520 230 S900 100 1520 285" />
+            <path d="M-80 470 C170 330 380 520 610 405 S1050 300 1520 470" />
+            <path d="M-80 710 C180 590 390 800 650 655 S1110 560 1520 700" />
+            <path d="M-80 840 C180 720 410 920 700 790 S1160 690 1520 820" />
+          </svg>
+        </div>
+      ) : null}
+    </>
   );
 }

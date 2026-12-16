@@ -190,7 +190,7 @@ export function InteractiveTerminal({ resumeAvailable, resumeHref }: TerminalPro
             ) : (
               <div key={entry.id} className="mb-4 space-y-1 text-slate-300">
                 {entry.lines?.map((line, lineIndex) => line.type === 'link' ? (
-                  <a key={`${entry.id}-${lineIndex}`} href={line.href} target="_blank" rel="noreferrer" className="block text-cyanGlow underline decoration-cyanGlow/40 underline-offset-4 transition hover:text-white">{line.text}</a>
+                  <a key={`${entry.id}-${lineIndex}`} href={line.href} target="_blank" rel="noreferrer" className="focus-ring terminal-log-link block text-cyanGlow underline decoration-cyanGlow/40 underline-offset-4 transition hover:text-white">{line.text}</a>
                 ) : line.type === 'bullet' ? (
                   <p key={`${entry.id}-${lineIndex}`} className="pl-4 text-slate-300"><span className="mr-2 text-cyanGlow">-</span>{line.text}</p>
                 ) : (
@@ -199,8 +199,13 @@ export function InteractiveTerminal({ resumeAvailable, resumeHref }: TerminalPro
               </div>
             ))}
 
-            <div className="mt-5 flex items-start gap-2 text-white">
-              <span className="text-cyanGlow">sowmiya@portfolio</span>:<span className="text-sky-300">~</span>$
+            <div className="terminal-command-line mt-5 flex flex-wrap items-start gap-2 text-white">
+              <span className="terminal-command-line__prompt">
+                <span className="text-cyanGlow">sowmiya@portfolio</span>
+                <span>:</span>
+                <span className="text-sky-300">~</span>
+                <span>$</span>
+              </span>
               <input
                 value={isTyping ? typedCommand : command}
                 onChange={(event) => { setCommand(event.target.value); setHistoryIndex(-1); }}
@@ -228,7 +233,7 @@ export function InteractiveTerminal({ resumeAvailable, resumeHref }: TerminalPro
                   }
                 }}
                 placeholder="type an action or click above"
-                className="ml-1 w-full border-none bg-transparent text-white placeholder:text-slate-500 focus:ring-0"
+                className="focus-ring terminal-command-line__input ml-1 w-full border-none bg-transparent text-white placeholder:text-slate-500 focus:ring-0"
                 aria-label="Portfolio Explorer command input"
                 autoComplete="off"
                 readOnly={isTyping}

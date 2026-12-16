@@ -9,7 +9,7 @@ function RepositoryCard({ repository }: { repository: ReturnType<typeof useGitHu
       href={repository.html_url}
       target="_blank"
       rel="noreferrer"
-      className="rounded-[1.25rem] border border-white/10 bg-black/15 p-4 transition hover:-translate-y-1 hover:border-electric/40 hover:bg-electric/10"
+      className="focus-ring rounded-[1.25rem] border border-white/10 bg-black/15 p-4 transition hover:-translate-y-1 hover:border-electric/40 hover:bg-electric/10"
       whileHover={{ scale: 1.01 }}
     >
       <div className="flex items-center justify-between gap-3">
@@ -46,7 +46,7 @@ export function GitHubSection() {
               <p className="font-mono text-xs uppercase tracking-[0.35em] text-cyanGlow/80">Relevant repositories</p>
               <p className="mt-2 text-sm text-slate-300">Public code, project context, and implementation details.</p>
             </div>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-white transition hover:border-electric/40 hover:bg-electric/10">
+            <a href={profile.github} target="_blank" rel="noreferrer" className="focus-ring mobile-touch-target inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-white transition hover:border-electric/40 hover:bg-electric/10">
               <Github className="h-4 w-4" aria-hidden="true" />
               Open Profile
             </a>
@@ -63,7 +63,7 @@ export function GitHubSection() {
                       <h3 className="mt-2 font-display text-lg font-semibold text-white">{projects[0].name}</h3>
                       <p className="mt-1 text-sm leading-5 text-slate-300">{projects[0].description}</p>
                     </div>
-                    <a href={projects[0].github} target="_blank" rel="noreferrer" className="inline-flex h-fit items-center justify-center gap-2 rounded-full border border-electric/30 bg-electric px-3 py-2 text-sm font-semibold text-midnight-900">
+                    <a href={projects[0].github} target="_blank" rel="noreferrer" className="focus-ring mobile-touch-target inline-flex h-fit items-center justify-center gap-2 rounded-full border border-electric/30 bg-electric px-3 py-2 text-sm font-semibold text-midnight-900">
                       Open repository <ExternalLink className="h-4 w-4" />
                     </a>
                   </div>}
@@ -101,7 +101,7 @@ export function GitHubSection() {
                 type="button"
                 onClick={retry}
                 disabled={retryDisabled}
-                className="focus-ring mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:border-electric/40 hover:bg-electric/10 disabled:cursor-not-allowed disabled:opacity-50"
+                className="focus-ring mobile-touch-target mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition hover:border-electric/40 hover:bg-electric/10 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw aria-hidden="true" className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
                 {loading ? 'Loading…' : 'Retry GitHub data'}
@@ -111,7 +111,7 @@ export function GitHubSection() {
           </div>
         </div>
 
-        <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-cyanGlow transition hover:text-white">
+        <a href={profile.github} target="_blank" rel="noreferrer" className="focus-ring mobile-touch-target inline-flex items-center gap-2 text-sm text-cyanGlow transition hover:text-white">
           View all repositories on GitHub
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
