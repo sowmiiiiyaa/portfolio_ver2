@@ -226,7 +226,7 @@ export function Hero({ onViewProjects, resumeAvailable, resumeHref }: HeroProps)
           transition={{ duration: heroMotion.duration.reveal, delay: heroMotion.reveal.badge }}
         >
           <span aria-hidden="true" />
-          DEVOPS / CLOUD ENGINEERING
+          DEVOPS / CLOUD AUTOMATION
         </motion.p>
         <motion.h1
           id="hero-name"
