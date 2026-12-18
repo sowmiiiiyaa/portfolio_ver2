@@ -16,7 +16,7 @@ import {
   Linkedin,
   TerminalSquare,
 } from 'lucide-react';
-import type { AchievementCardData, JourneyStep, NavigationItem, ProjectCardData, SkillCard, SocialLink } from '@/types';
+import type { AchievementCardData, NavigationItem, ProjectCardData, SkillCard, SocialLink, TechnicalGrowthTechnology } from '@/types';
 import { FaCloud, FaDocker, FaJenkins, FaPython, FaJava, FaTools } from 'react-icons/fa';
 import { SiC, SiGithub, SiGit, SiLinux, SiTerraform } from 'react-icons/si';
 
@@ -41,7 +41,7 @@ export const navigationItems: NavigationItem[] = [
   { label: 'About', href: '#about', icon: User, description: 'Profile and learning background' },
   { label: 'Skills', href: '#skills', icon: Wrench, description: 'Core technologies and tools' },
   { label: 'Projects', href: '#projects', icon: Rocket, description: 'Selected project work' },
-  { label: 'Learning Journey', href: '#journey', icon: ChartColumnBig, description: 'Roadmap and milestones' },
+  { label: 'Technical Growth', href: '#journey', icon: ChartColumnBig, description: 'Current focus and technologies' },
   { label: 'GitHub', href: '#github', icon: Github, description: 'Live GitHub profile data' },
   { label: 'Terminal', href: '#terminal', icon: TerminalSquare, description: 'Interactive portfolio terminal' },
   { label: 'Resume', href: '#contact', icon: FileDown, description: 'Download resume and reach out' },
@@ -88,43 +88,44 @@ export const projects: ProjectCardData[] = [
   },
 ];
 
-export const journey: JourneyStep[] = [
-  {
-    name: 'Python Fundamentals',
-    milestone: 'Step 1',
-    description: 'Scripting foundations for automation.',
+export const technicalGrowth: {
+  currentFocus: {
+    name: string;
+    status: string;
+    description: string;
+    icon: typeof FaCloud;
+  };
+  technologies: TechnicalGrowthTechnology[];
+} = {
+  currentFocus: {
+    name: 'AWS',
+    status: 'Currently Learning',
+    description: 'Learning cloud fundamentals and exploring AWS services through hands-on practice.',
+    icon: FaCloud,
   },
-  {
-    name: 'Linux Command-Line Fluency',
-    milestone: 'Step 2',
-    description: 'Command line, permissions, and operational workflows.',
-  },
-  {
-    name: 'Git & GitHub Version Control',
-    milestone: 'Step 3',
-    description: 'Practicing version control and collaboration.',
-  },
-  {
-    name: 'Docker & Containerization',
-    milestone: 'Step 4',
-    description: 'Building container and environment fundamentals.',
-  },
-  {
-    name: 'Jenkins CI/CD Pipelines',
-    milestone: 'Step 5 (Current)',
-    description: 'Current focus: pipeline orchestration and release workflows.',
-  },
-  {
-    name: 'AWS Cloud Fundamentals',
-    milestone: 'Step 6',
-    description: 'Upcoming focus: AWS services and deployment patterns.',
-  },
-  {
-    name: 'Terraform Infrastructure as Code',
-    milestone: 'Step 7 (Currently learning)',
-    description: 'Upcoming focus: declarative infrastructure basics.',
-  },
-];
+  technologies: [
+    {
+      name: 'Linux',
+      description: 'Command-line workflows, navigation, permissions, and processes.',
+      icon: SiLinux,
+    },
+    {
+      name: 'Git & GitHub',
+      description: 'Version control, branching, and repository collaboration.',
+      icon: SiGit,
+    },
+    {
+      name: 'Docker',
+      description: 'Containerization and repeatable environments.',
+      icon: FaDocker,
+    },
+    {
+      name: 'Jenkins',
+      description: 'Used in a CI/CD pipeline; practical familiarity with job automation.',
+      icon: FaJenkins,
+    },
+  ],
+};
 
 export const terminalCommands = [
   { command: 'help', hint: 'List available commands' },

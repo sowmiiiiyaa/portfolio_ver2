@@ -22,9 +22,19 @@ pipeline {
             }
         }
 
-        // Stage 2: Install project dependencies
+        // Stage 2: Clean old dependencies and install
         stage('Install Dependencies') {
             steps {
+                echo 'Cleaning old dependencies...'
+
+                sh '''
+                    docker run --rm \
+                    -v "$WORKSPACE":/app:Z \
+                    -w /app \
+                    node:22-alpine \
+                    sh -c "rm -rf node_modules"
+                '''
+
                 echo 'Installing dependencies using npm ci...'
 
                 sh '''
